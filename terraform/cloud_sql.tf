@@ -51,8 +51,12 @@ resource "google_sql_database_instance" "main" {
       value = "on"
     }
     database_flags {
+      name  = "log_error_verbosity"
+      value = "default"
+    }
+    database_flags {
       name  = "log_statement"
-      value = "all"
+      value = "ddl"
     }
 
     ip_configuration {
